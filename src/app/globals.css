@@ -181,7 +181,7 @@ img {
   grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
   gap: 28px;
   min-height: calc(100svh - 86px);
-  padding: 20px 0 96px;
+  padding: 28px 0 96px;
   align-items: center;
 }
 
@@ -200,8 +200,8 @@ img {
 }
 
 .petal-a {
-  top: 8%;
-  left: -18px;
+  top: 2%;
+  left: -28px;
   transform: rotate(-28deg);
 }
 
@@ -248,7 +248,7 @@ h3,
 
 h1 {
   font-size: clamp(40px, 5.6vw, 72px);
-  line-height: 0.98;
+  line-height: 1.08;
   text-transform: uppercase;
 }
 
@@ -269,6 +269,14 @@ em {
   color: var(--gold-bright);
   text-transform: none;
   letter-spacing: 0;
+}
+
+h1 em {
+  text-transform: uppercase;
+  font-family: var(--font-display), sans-serif;
+  font-style: normal;
+  font-size: 1.08em;
+  letter-spacing: -0.03em;
 }
 
 .lead,
@@ -1047,9 +1055,49 @@ blockquote span {
   }
 
   .hero {
-    display: grid;
-    grid-template-columns: minmax(0, 1.12fr) minmax(112px, 0.88fr);
+    display: flex;
+    flex-direction: column;
     align-items: center;
+    text-align: center;
+  }
+
+  .hero-copy {
+    display: contents;
+  }
+
+  .hero-intro {
+    order: 1;
+    width: 100%;
+  }
+
+  .hero .orbit {
+    order: 2;
+  }
+
+  .hero-actions {
+    order: 3;
+  }
+
+  .hero-gift {
+    order: 4;
+  }
+
+  .hero-copy,
+  .hero .lead,
+  .hero-intro {
+    text-align: center;
+  }
+
+  .hero .orbit {
+    width: min(100%, 340px);
+    margin-inline: auto;
+  }
+
+  .orbit-stage {
+    overflow: visible;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
   }
 
   .expert,
@@ -1104,12 +1152,13 @@ blockquote span {
   }
 
   h1 {
-    font-size: clamp(22px, 6.6vw, 34px);
+    font-size: clamp(34px, 10vw, 46px);
+    line-height: 1.18;
   }
 
   .hero .lead,
   .hero-gift {
-    font-size: 13px;
+    font-size: 15px;
   }
 
   .hero .eyebrow {
@@ -1126,16 +1175,17 @@ blockquote span {
   }
 
   .hero-actions {
-    margin-top: 12px;
+    width: 100%;
+    margin-top: 8px;
     gap: 8px;
   }
 
   .hero-actions .gold-btn,
   .hero-actions .ghost-btn {
     width: 100%;
-    min-height: 40px;
-    padding: 0 10px;
-    font-size: 12px;
+    min-height: 48px;
+    padding: 0 16px;
+    font-size: 15px;
   }
 
   .register .gold-btn {
@@ -1143,7 +1193,19 @@ blockquote span {
   }
 
   .orbit-stage {
-    height: 250px;
+    height: 320px;
+  }
+
+  .slot-0 {
+    width: min(58%, 190px);
+    top: 54%;
+  }
+
+  .slot-1,
+  .slot-2,
+  .slot-3,
+  .slot-4 {
+    width: 78px;
   }
 
   .orbit-caption strong {
@@ -1151,19 +1213,7 @@ blockquote span {
   }
 
   .orbit-caption span {
-    font-size: 10px;
-  }
-
-  .slot-0 {
-    width: min(62%, 120px);
-    top: 56%;
-  }
-
-  .slot-1,
-  .slot-2,
-  .slot-3,
-  .slot-4 {
-    width: 34%;
+    font-size: 12px;
   }
 
   .slot-1 { left: 18%; top: 18%; }
@@ -1286,11 +1336,7 @@ blockquote span {
 
 @media (max-width: 420px) {
   .orbit-stage {
-    height: 220px;
-  }
-
-  .hero {
-    grid-template-columns: minmax(0, 1.2fr) minmax(104px, 0.8fr);
+    height: 300px;
   }
 }
 

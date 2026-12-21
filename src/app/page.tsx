@@ -33,16 +33,18 @@ export default function Home() {
           <span className="petal petal-b" aria-hidden="true" />
           <span className="petal petal-c" aria-hidden="true" />
           <div className="hero-copy">
-            <p className="eyebrow">16 января 2027 · Минск · офлайн</p>
-            <h1>
-              5 экспертов.
-              <br />
-              1 бизнес - <em>твой!</em>
-            </h1>
-            <p className="lead">
-              Пять сильных экспертов за одним столом разбирают именно ваш бизнес:
-              маркетинг, продажи, финансы, право и искусственный интеллект.
-            </p>
+            <div className="hero-intro">
+              <p className="eyebrow">16 января 2027 · Минск · офлайн</p>
+              <h1>
+                5 экспертов.
+                <br />
+                1 бизнес - <em>ТВОЙ!</em>
+              </h1>
+              <p className="lead">
+                Пять сильных экспертов за одним столом разбирают именно ваш бизнес:
+                маркетинг, продажи, финансы, право и искусственный интеллект.
+              </p>
+            </div>
             <div className="hero-actions">
               <a className="gold-btn" href="#register">
                 Купить билет — 55 BYN
@@ -160,10 +162,6 @@ export default function Home() {
                 <span>Участвовать в розыгрыше</span>
                 <small>Открыть пост в Инстаграм</small>
               </a>
-            </div>
-            <div className="date-chip">
-              <strong>10 января</strong>
-              <span>Объявим трёх победителей</span>
             </div>
           </div>
         </section>
