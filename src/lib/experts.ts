@@ -9,7 +9,7 @@ export const experts = [
     statLabel: "проектов",
     bio: "Маркетолог-стратег, бизнес-психолог, предприниматель. Преподаватель MBA.",
     question: "Где ваш бизнес теряет клиентов и прибыль?",
-    photo: "/experts/lilya.jpg",
+    photo: "/experts/lilya.png",
   },
   {
     id: "dmitry",
@@ -21,7 +21,7 @@ export const experts = [
     statLabel: "отделов продаж",
     bio: "Строит отделы продаж с фокусом на рост ×2–×5 за 2–4 месяца.",
     question: "Что мешает вашим продажам расти?",
-    photo: "/experts/dmitry.jpg",
+    photo: "/experts/dmitry.png",
   },
   {
     id: "maria",
@@ -33,7 +33,7 @@ export const experts = [
     statLabel: "бизнеса",
     bio: "Восстановление бухгалтерского учёта. Настройка управленческого учёта. Консультации.",
     question: "Вы точно знаете, сколько зарабатывает ваш бизнес?",
-    photo: "/experts/maria.jpg",
+    photo: "/experts/maria.png",
   },
   {
     id: "vladimir",
@@ -45,7 +45,7 @@ export const experts = [
     statLabel: "для бизнеса",
     bio: "Основатель и директор ООО «Доктор права». Юридическое сопровождение, персональные данные, коммерческая тайна.",
     question: "Насколько юридически защищён ваш бизнес?",
-    photo: "/experts/vladimir.jpg",
+    photo: "/experts/vladimir.png",
   },
   {
     id: "kirill",
@@ -57,7 +57,7 @@ export const experts = [
     statLabel: "для бизнеса",
     bio: "Основатель ASIMO.BY, сооснователь VentureLabs Pro. AI-продукты и стартапы.",
     question: "Какие процессы уже сегодня можно автоматизировать?",
-    photo: "/experts/kirill.jpg",
+    photo: "/experts/kirill.png",
   },
 ] as const;
 

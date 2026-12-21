@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { HeroOrbit } from "@/components/HeroOrbit";
 import { RegistrationForm } from "@/components/RegistrationForm";
 import { experts, views } from "@/lib/experts";
 
@@ -47,24 +48,7 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="hero-portraits" aria-label="Эксперты проекта">
-            {experts.map((expert, index) => (
-              <figure key={expert.id} className={index === 0 ? "portrait portrait-lead" : "portrait"}>
-                <Image
-                  src={expert.photo}
-                  alt={expert.name}
-                  width={448}
-                  height={614}
-                  priority={index === 0}
-                  sizes={index === 0 ? "(max-width: 900px) 100vw, 28vw" : "(max-width: 900px) 50vw, 16vw"}
-                />
-                <figcaption>
-                  <strong>{expert.name}</strong>
-                  <span>{expert.role}</span>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
+          <HeroOrbit />
         </section>
 
         <section className="story-card" id="about">
@@ -154,7 +138,7 @@ export default function Home() {
                   </blockquote>
                 </div>
                 <div className="expert-photo">
-                  <Image src={expert.photo} alt={expert.name} width={448} height={614} />
+                  <Image src={expert.photo} alt={expert.name} width={432} height={575} sizes="(max-width: 900px) 80vw, 360px" />
                 </div>
               </article>
             ))}
