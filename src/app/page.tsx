@@ -280,7 +280,7 @@ export default function Home() {
       <footer className="footer">
         <span>Бизнес 360°</span>
         <span>Организатор · Бизнес Минск</span>
-        <span>5 экспертов. 1 бизнес. Твой.</span>
+        <span>5 ЭКСПЕРТОВ · 1 БИЗНЕС - ТВОЙ!</span>
       </footer>
     </div>
   );
