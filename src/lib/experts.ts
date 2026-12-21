@@ -9,7 +9,7 @@ export const experts = [
     statLabel: "проектов",
     bio: "Маркетолог-стратег, бизнес-психолог, предприниматель. Преподаватель MBA.",
     question: "Где ваш бизнес теряет клиентов и прибыль?",
-    photo: "/experts/lilya.png",
+    photo: "/experts/lilya-cutout.png",
   },
   {
     id: "dmitry",
@@ -21,7 +21,7 @@ export const experts = [
     statLabel: "отделов продаж",
     bio: "Строит отделы продаж с фокусом на рост ×2–×5 за 2–4 месяца. Несколько рекордов РБ по продажам. Собственник компании «СтадиумГрупп».",
     question: "Что мешает вашим продажам расти?",
-    photo: "/experts/dmitry.png",
+    photo: "/experts/dmitry-cutout.png",
   },
   {
     id: "maria",
@@ -33,7 +33,7 @@ export const experts = [
     statLabel: "бизнеса",
     bio: "Управление финансами. Анализ и оптимизация бизнес-процессов. Экономическая оценка автоматизации.",
     question: "Если ваша выручка вырастет вдвое, вы станете зарабатывать больше?",
-    photo: "/experts/maria.png",
+    photo: "/experts/maria-cutout.png",
   },
   {
     id: "vladimir",
@@ -45,7 +45,7 @@ export const experts = [
     statLabel: "для бизнеса",
     bio: "Основатель и директор ООО «Доктор права». Юридическое сопровождение, персональные данные, коммерческая тайна.",
     question: "Насколько юридически защищён ваш бизнес?",
-    photo: "/experts/vladimir.png",
+    photo: "/experts/vladimir-cutout.png",
   },
   {
     id: "kirill",
@@ -57,7 +57,7 @@ export const experts = [
     statLabel: "для бизнеса",
     bio: "Основатель ASIMO.BY, сооснователь VentureLabs Pro. AI-продукты и стартапы.",
     question: "Какие процессы уже сегодня можно автоматизировать?",
-    photo: "/experts/kirill.png",
+    photo: "/experts/kirill-cutout.png",
   },
 ] as const;
 

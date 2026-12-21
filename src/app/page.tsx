@@ -21,7 +21,7 @@ export default function Home() {
             <span>Минск</span>
           </span>
         </a>
-        <p className="topbar-note">5 экспертов · 1 бизнес · твой</p>
+        <p className="topbar-note">5 экспертов · 1 бизнес - твой!</p>
         <a className="topbar-cta" href="#register">
           Купить билет
         </a>
