@@ -598,6 +598,83 @@ em {
   max-width: 460px;
 }
 
+.gift-draw {
+  margin: 8px 0 22px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(198, 164, 106, 0.16), transparent 42%),
+    rgba(255, 255, 255, 0.02);
+}
+
+.gift-draw-lead {
+  margin: 0 0 14px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.gift-rules {
+  margin: 0 0 18px;
+  padding: 0;
+  list-style: none;
+  counter-reset: rule;
+}
+
+.gift-rules li {
+  position: relative;
+  padding: 8px 0 8px 36px;
+  line-height: 1.45;
+  counter-increment: rule;
+}
+
+.gift-rules li::before {
+  content: counter(rule);
+  position: absolute;
+  left: 0;
+  top: 8px;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--gold-bright);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.gift-rules a {
+  color: var(--gold-bright);
+}
+
+.gift-cta {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+  min-height: 64px;
+  padding: 12px 22px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #f0d7a4, #d4ad6a);
+  color: var(--ink);
+  text-decoration: none;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    0 12px 24px rgba(0, 0, 0, 0.28);
+}
+
+.gift-cta span {
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.gift-cta small {
+  font-size: 13px;
+  color: #5c4524;
+}
+
 .date-chip strong,
 .price {
   color: var(--gold-bright);
@@ -1165,6 +1242,14 @@ blockquote span {
 
   .gift-number {
     font-size: 96px;
+  }
+
+  .gift-draw {
+    padding: 16px;
+  }
+
+  .gift-cta {
+    width: 100%;
   }
 
   .date-xl {

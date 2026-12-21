@@ -121,6 +121,46 @@ export default function Home() {
               <li>Слабые места и точки роста</li>
               <li>Практические рекомендации</li>
             </ul>
+            <div className="gift-draw">
+              <p className="eyebrow">Розыгрыш в Инстаграм</p>
+              <p className="gift-draw-lead">
+                Три разбора разыгрываем среди участников поста. Чтобы попасть в розыгрыш:
+              </p>
+              <ol className="gift-rules">
+                <li>
+                  Подпишитесь на всех пятерых экспертов:{" "}
+                  {experts.map((expert, index) => (
+                    <span key={expert.id}>
+                      <a href={expert.href} target="_blank" rel="noreferrer">
+                        {expert.handle}
+                      </a>
+                      {index < experts.length - 1 ? ", " : ""}
+                    </span>
+                  ))}
+                </li>
+                <li>
+                  Откройте{" "}
+                  <a
+                    href="https://www.instagram.com/p/DhN0CzqjVBx/?utm_source=ig_web_copy_link&lqvp=NTc4MTIwNjQ2YQ=="
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    пост розыгрыша
+                  </a>{" "}
+                  и напишите в комментариях слово <strong>РАЗБОР</strong>
+                </li>
+                <li>10 января случайным образом выберем трёх победителей</li>
+              </ol>
+              <a
+                className="gift-cta"
+                href="https://www.instagram.com/p/DhN0CzqjVBx/?utm_source=ig_web_copy_link&lqvp=NTc4MTIwNjQ2YQ=="
+                target="_blank"
+                rel="noreferrer"
+              >
+                <span>Участвовать в розыгрыше</span>
+                <small>Открыть пост в Инстаграм</small>
+              </a>
+            </div>
             <div className="date-chip">
               <strong>10 января</strong>
               <span>Объявим трёх победителей</span>
