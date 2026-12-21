@@ -40,7 +40,7 @@ export function HeroOrbit() {
                 width={432}
                 height={575}
                 priority={index === 0}
-                sizes={slot === 0 ? "(max-width: 900px) 58vw, 280px" : "(max-width: 900px) 24vw, 120px"}
+                sizes="(max-width: 900px) 58vw, 280px"
               />
             </figure>
           );

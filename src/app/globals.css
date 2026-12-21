@@ -321,8 +321,7 @@ h1 em {
     left 0.9s cubic-bezier(0.22, 1, 0.36, 1),
     top 0.9s cubic-bezier(0.22, 1, 0.36, 1),
     width 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.9s ease,
-    filter 0.9s ease;
+    opacity 0.9s ease;
   filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.45));
 }
 
@@ -1094,6 +1093,10 @@ blockquote span {
     text-align: center;
   }
 
+  .hero {
+    overflow: visible;
+  }
+
   .hero .orbit {
     width: min(100%, 340px);
     margin-inline: auto;
@@ -1104,6 +1107,14 @@ blockquote span {
     background: transparent;
     border: 0;
     box-shadow: none;
+  }
+
+  .orbit-person {
+    filter: none;
+  }
+
+  .orbit-person img {
+    background: transparent;
   }
 
   .expert,
