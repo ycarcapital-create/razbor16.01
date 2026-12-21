@@ -130,17 +130,6 @@ export default function Home() {
               </p>
               <ol className="gift-rules">
                 <li>
-                  Подпишитесь на всех пятерых экспертов:{" "}
-                  {experts.map((expert, index) => (
-                    <span key={expert.id}>
-                      <a href={expert.href} target="_blank" rel="noreferrer">
-                        {expert.handle}
-                      </a>
-                      {index < experts.length - 1 ? ", " : ""}
-                    </span>
-                  ))}
-                </li>
-                <li>
                   Откройте{" "}
                   <a
                     href="https://www.instagram.com/p/DhN0CzqjVBx/?utm_source=ig_web_copy_link&lqvp=NTc4MTIwNjQ2YQ=="
@@ -148,11 +137,16 @@ export default function Home() {
                     rel="noreferrer"
                   >
                     пост розыгрыша
-                  </a>{" "}
-                  и напишите в комментариях слово <strong>РАЗБОР</strong>
+                  </a>
                 </li>
-                <li>10 января случайным образом выберем трёх победителей</li>
+                <li>Подпишитесь на всех пятерых экспертов</li>
+                <li>
+                  Напишите в комментариях <strong>«Разбор»</strong>
+                </li>
               </ol>
+              <p className="gift-draw-note">
+                10 января 2027 случайным образом выберем 3-х победителей
+              </p>
               <a
                 className="gift-cta"
                 href="https://www.instagram.com/p/DhN0CzqjVBx/?utm_source=ig_web_copy_link&lqvp=NTc4MTIwNjQ2YQ=="

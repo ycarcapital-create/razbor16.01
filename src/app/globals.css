@@ -656,6 +656,12 @@ h1 em {
   color: var(--gold-bright);
 }
 
+.gift-draw-note {
+  margin: 0 0 18px;
+  color: var(--cream);
+  line-height: 1.45;
+}
+
 .gift-cta {
   display: inline-flex;
   flex-direction: column;
