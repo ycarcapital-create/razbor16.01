@@ -8,7 +8,7 @@ type Row = {
   created_at: string;
   name: string;
   phone: string;
-  email: string;
+  email: string | null;
   instagram: string | null;
   business: string;
   intent: string;
@@ -101,8 +101,12 @@ export function AdminPanel({ configured }: { configured: boolean }) {
               <td>{row.name}</td>
               <td>
                 {row.phone}
-                <br />
-                {row.email}
+                {row.email ? (
+                  <>
+                    <br />
+                    {row.email}
+                  </>
+                ) : null}
                 {row.instagram ? (
                   <>
                     <br />@{row.instagram}

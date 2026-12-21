@@ -32,8 +32,6 @@ export function RegistrationForm() {
         body: JSON.stringify({
           name: data.get("name"),
           phone: data.get("phone"),
-          email: data.get("email"),
-          instagram: data.get("instagram"),
           business: data.get("business"),
           comment: data.get("comment"),
           consent: data.get("consent") === "on",
@@ -80,14 +78,6 @@ export function RegistrationForm() {
         <label>
           Телефон
           <input name="phone" type="tel" autoComplete="tel" required placeholder="+375" onInvalid={onInvalid} onInput={clearValidity} />
-        </label>
-        <label>
-          Почта
-          <input name="email" type="email" autoComplete="email" required onInvalid={onInvalid} onInput={clearValidity} />
-        </label>
-        <label>
-          Instagram
-          <input name="instagram" autoComplete="username" placeholder="@username" maxLength={60} />
         </label>
       </div>
 

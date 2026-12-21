@@ -790,6 +790,10 @@ blockquote span {
   margin: 0;
 }
 
+.steps a {
+  color: var(--gold-bright);
+}
+
 .register {
   display: grid;
   grid-template-columns: 0.85fr 1.15fr;
@@ -955,17 +959,31 @@ blockquote span {
     font-size: 14px;
   }
 
-  .hero,
   .story-card,
   .gift,
-  .expert,
-  .expert-flip,
   .register,
   .view-card,
   .ticket,
   .footer {
     grid-template-columns: 1fr;
     display: grid;
+  }
+
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(112px, 0.88fr);
+    align-items: center;
+  }
+
+  .expert,
+  .expert-flip {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(92px, 0.7fr);
+    align-items: end;
+  }
+
+  .expert-flip {
+    grid-template-columns: minmax(92px, 0.7fr) minmax(0, 1.2fr);
   }
 
   .view-list,
@@ -981,7 +999,7 @@ blockquote span {
   }
 
   .story-card {
-    margin-top: -28px;
+    margin-top: -12px;
     padding: 28px 18px 22px;
   }
 
@@ -1005,11 +1023,21 @@ blockquote span {
   .hero {
     min-height: auto;
     gap: 8px;
-    padding: 18px 0 8px;
+    padding: 14px 0 28px;
   }
 
   h1 {
-    font-size: clamp(40px, 12vw, 56px);
+    font-size: clamp(22px, 6.6vw, 34px);
+  }
+
+  .hero .lead,
+  .hero-gift {
+    font-size: 13px;
+  }
+
+  .hero .eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.08em;
   }
 
   .lead,
@@ -1021,21 +1049,36 @@ blockquote span {
   }
 
   .hero-actions {
-    margin-top: 18px;
+    margin-top: 12px;
+    gap: 8px;
   }
 
   .hero-actions .gold-btn,
-  .hero-actions .ghost-btn,
+  .hero-actions .ghost-btn {
+    width: 100%;
+    min-height: 40px;
+    padding: 0 10px;
+    font-size: 12px;
+  }
+
   .register .gold-btn {
     width: 100%;
   }
 
   .orbit-stage {
-    height: 420px;
+    height: 250px;
+  }
+
+  .orbit-caption strong {
+    font-size: 12px;
+  }
+
+  .orbit-caption span {
+    font-size: 10px;
   }
 
   .slot-0 {
-    width: min(48%, 190px);
+    width: min(62%, 120px);
     top: 56%;
   }
 
@@ -1043,13 +1086,13 @@ blockquote span {
   .slot-2,
   .slot-3,
   .slot-4 {
-    width: 78px;
+    width: 34%;
   }
 
-  .slot-1 { left: 14%; top: 20%; }
-  .slot-2 { left: 86%; top: 20%; }
-  .slot-3 { left: 13%; top: 72%; }
-  .slot-4 { left: 87%; top: 72%; }
+  .slot-1 { left: 18%; top: 18%; }
+  .slot-2 { left: 82%; top: 18%; }
+  .slot-3 { left: 14%; top: 84%; }
+  .slot-4 { left: 86%; top: 84%; }
 
   .story-card,
   .register {
@@ -1067,7 +1110,7 @@ blockquote span {
   }
 
   .expert-flip .expert-copy {
-    order: 0;
+    order: 2;
   }
 
   .expert {
@@ -1075,7 +1118,7 @@ blockquote span {
     min-height: 0;
     max-height: calc(100svh - 84px);
     margin-bottom: 16vh;
-    padding: 16px 16px 0;
+    padding: 14px 12px 0;
     gap: 8px;
   }
 
@@ -1084,21 +1127,30 @@ blockquote span {
   }
 
   .expert-photo img {
-    max-height: 180px;
-    width: min(100%, 180px);
+    max-height: 210px;
+    width: 100%;
   }
 
   .expert-copy p,
   .expert blockquote {
-    font-size: 15px;
+    font-size: 13px;
   }
 
   .expert-stat {
-    margin: 10px 0 8px;
+    margin: 8px 0 6px;
+  }
+
+  .expert-stat strong {
+    font-size: 32px;
   }
 
   .expert h3 {
-    font-size: 28px;
+    font-size: 22px;
+  }
+
+  .expert .eyebrow {
+    margin-bottom: 6px;
+    font-size: 10px;
   }
 
   .ticket .gold-btn {
@@ -1149,14 +1201,11 @@ blockquote span {
 
 @media (max-width: 420px) {
   .orbit-stage {
-    height: 400px;
+    height: 220px;
   }
 
-  .slot-1,
-  .slot-2,
-  .slot-3,
-  .slot-4 {
-    width: 68px;
+  .hero {
+    grid-template-columns: minmax(0, 1.2fr) minmax(104px, 0.8fr);
   }
 }
 

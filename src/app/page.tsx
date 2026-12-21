@@ -37,9 +37,7 @@ export default function Home() {
             <h1>
               5 экспертов.
               <br />
-              1 бизнес.
-              <br />
-              <em>Твой.</em>
+              1 бизнес - <em>твой!</em>
             </h1>
             <p className="lead">
               Пять сильных экспертов за одним столом разбирают именно ваш бизнес:
@@ -211,7 +209,14 @@ export default function Home() {
             <li>
               <span>01</span>
               <p>
-                Подпишитесь на всех <strong>пятерых экспертов</strong>
+                Подпишитесь на всех <strong>пятерых экспертов</strong>{" "}
+                <a
+                  href="https://www.instagram.com/p/DhN0CzqjVBx/?utm_source=ig_web_copy_link&lqvp=NTc4MTIwNjQ2YQ=="
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  в Инстаграм
+                </a>
               </p>
             </li>
             <li>

@@ -38,12 +38,10 @@ export async function POST(request: Request) {
     await sql(
       `insert into registrations
         (name, phone, email, instagram, business, intent, comment, ip_hash)
-       values ($1, $2, $3, $4, $5, $6, $7, $8)`,
+       values ($1, $2, null, null, $3, $4, $5, $6)`,
       [
         parsed.data.name,
         parsed.data.phone,
-        parsed.data.email,
-        parsed.data.instagram || null,
         parsed.data.business,
         parsed.data.intent,
         parsed.data.comment || null,
@@ -52,9 +50,9 @@ export async function POST(request: Request) {
     );
   } catch (error) {
     const message = error instanceof Error ? error.message : "";
-    if (message.includes("registrations_email_uidx") || message.includes("duplicate key")) {
+    if (message.includes("registrations_phone_uidx") || message.includes("duplicate key")) {
       return NextResponse.json(
-        { error: "Эта почта уже зарегистрирована." },
+        { error: "Этот телефон уже зарегистрирован." },
         { status: 409 },
       );
     }

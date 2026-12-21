@@ -4,8 +4,6 @@ export type Intent = (typeof intents)[number];
 export type RegistrationInput = {
   name: string;
   phone: string;
-  email: string;
-  instagram: string;
   business: string;
   intent: Intent;
   comment: string;
@@ -13,7 +11,6 @@ export type RegistrationInput = {
   website: string;
 };
 
-const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const phonePattern = /^[+0-9()\-\s]{7,20}$/;
 
 export function parseRegistration(body: unknown):
@@ -26,8 +23,6 @@ export function parseRegistration(body: unknown):
   const raw = body as Record<string, unknown>;
   const name = text(raw.name);
   const phone = text(raw.phone);
-  const email = text(raw.email).toLowerCase();
-  const instagram = text(raw.instagram).replace(/^@/, "");
   const business = text(raw.business);
   const comment = text(raw.comment);
   const website = text(raw.website);
@@ -36,8 +31,6 @@ export function parseRegistration(body: unknown):
   if (website) return { ok: false, error: "Не удалось отправить заявку." };
   if (name.length < 2 || name.length > 80) return { ok: false, error: "Укажите имя." };
   if (!phonePattern.test(phone)) return { ok: false, error: "Укажите телефон." };
-  if (!emailPattern.test(email) || email.length > 120) return { ok: false, error: "Укажите корректную почту." };
-  if (instagram.length > 60) return { ok: false, error: "Проверьте Instagram." };
   if (business.length < 2 || business.length > 140) return { ok: false, error: "Укажите бизнес или нишу." };
   if (comment.length > 500) return { ok: false, error: "Комментарий слишком длинный." };
   if (!consent) return { ok: false, error: "Нужно согласие на обработку данных." };
@@ -47,8 +40,6 @@ export function parseRegistration(body: unknown):
     data: {
       name,
       phone,
-      email,
-      instagram,
       business,
       intent: "spectator",
       comment,

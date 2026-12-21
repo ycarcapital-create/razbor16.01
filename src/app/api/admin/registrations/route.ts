@@ -9,7 +9,7 @@ type Row = {
   created_at: string;
   name: string;
   phone: string;
-  email: string;
+  email: string | null;
   instagram: string | null;
   business: string;
   intent: string;
