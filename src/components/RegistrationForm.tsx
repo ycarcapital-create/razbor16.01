@@ -2,12 +2,6 @@
 
 import { FormEvent, useState } from "react";
 
-const intents = [
-  { value: "gift", label: "Хочу разбор в подарок" },
-  { value: "spectator", label: "Билет зрителя, 55 BYN" },
-  { value: "both", label: "И разбор, и билет" },
-] as const;
-
 export function RegistrationForm() {
   const [status, setStatus] = useState<"idle" | "sending" | "done">("idle");
   const [error, setError] = useState("");
@@ -41,7 +35,6 @@ export function RegistrationForm() {
           email: data.get("email"),
           instagram: data.get("instagram"),
           business: data.get("business"),
-          intent: data.get("intent"),
           comment: data.get("comment"),
           consent: data.get("consent") === "on",
           website: data.get("website"),
@@ -50,7 +43,7 @@ export function RegistrationForm() {
       const payload = (await response.json()) as { error?: string };
       if (!response.ok) {
         setStatus("idle");
-        setError(payload.error || "Не удалось отправить заявку.");
+        setError(payload.error || "Не удалось оформить билет.");
         return;
       }
       setStatus("done");
@@ -64,11 +57,11 @@ export function RegistrationForm() {
   if (status === "done") {
     return (
       <div className="form-success" role="status">
-        <p className="eyebrow">Заявка принята</p>
-        <h3>Спасибо. Мы получили вашу регистрацию.</h3>
+        <p className="eyebrow">Заявка на билет принята</p>
+        <h3>Спасибо. Мы получили вашу покупку.</h3>
         <p>
-          10 января определим трёх победителей. Встреча пройдёт 16 января в Минске.
-          Если вы выбрали билет зрителя, организатор свяжется с вами для подтверждения.
+          Билет зрителя стоит 55 BYN. Организатор свяжется с вами, чтобы подтвердить
+          оплату и место. Встреча пройдёт 16 января в Минске.
         </p>
       </div>
     );
@@ -76,6 +69,9 @@ export function RegistrationForm() {
 
   return (
     <form className="reg-form" onSubmit={onSubmit}>
+      <p className="ticket-price-line">
+        Билет зрителя <strong>55 BYN</strong>
+      </p>
       <div className="form-grid">
         <label>
           Имя
@@ -100,27 +96,9 @@ export function RegistrationForm() {
         <input name="business" required minLength={2} maxLength={140} onInvalid={onInvalid} onInput={clearValidity} />
       </label>
 
-      <fieldset>
-        <legend>Формат участия</legend>
-        <div className="intent-list">
-          {intents.map((intent, index) => (
-            <label key={intent.value} className="intent">
-              <input
-                type="radio"
-                name="intent"
-                value={intent.value}
-                defaultChecked={index === 0}
-                required
-              />
-              <span>{intent.label}</span>
-            </label>
-          ))}
-        </div>
-      </fieldset>
-
       <label>
-        Коротко о бизнесе
-        <textarea name="comment" rows={4} maxLength={500} placeholder="Чем занимаетесь и что хотите разобрать" />
+        Комментарий
+        <textarea name="comment" rows={4} maxLength={500} placeholder="Если нужно, напишите пожелание к билету" />
       </label>
 
       <label className="hp" aria-hidden="true">
@@ -130,13 +108,13 @@ export function RegistrationForm() {
 
       <label className="consent">
         <input name="consent" type="checkbox" required onInvalid={onInvalid} onInput={clearValidity} />
-        <span>Согласен на обработку данных для регистрации на встречу и розыгрыш разбора.</span>
+        <span>Согласен на обработку данных для покупки билета на встречу.</span>
       </label>
 
       {error ? <p className="form-error">{error}</p> : null}
 
       <button className="gold-btn" type="submit" disabled={status === "sending"}>
-        {status === "sending" ? "Отправляем…" : "Зарегистрироваться"}
+        {status === "sending" ? "Оформляем…" : "Купить билет — 55 BYN"}
       </button>
     </form>
   );

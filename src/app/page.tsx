@@ -3,6 +3,8 @@ import { HeroOrbit } from "@/components/HeroOrbit";
 import { RegistrationForm } from "@/components/RegistrationForm";
 import { experts, views } from "@/lib/experts";
 
+const viewMarks = ["target", "rise", "ledger", "shield", "chip"] as const;
+
 export default function Home() {
   return (
     <div className="page">
@@ -11,17 +13,25 @@ export default function Home() {
 
       <header className="topbar">
         <a className="brand" href="#top">
-          <span>Бизнес</span>
-          <span>Минск</span>
+          <span className="brand-mark" aria-hidden="true">
+            5
+          </span>
+          <span className="brand-text">
+            <span>Бизнес</span>
+            <span>Минск</span>
+          </span>
         </a>
-        <p className="topbar-note">Спецпроект для предпринимателей</p>
+        <p className="topbar-note">5 экспертов · 1 бизнес · твой</p>
         <a className="topbar-cta" href="#register">
-          Регистрация
+          Купить билет
         </a>
       </header>
 
       <main id="top">
         <section className="hero">
+          <span className="petal petal-a" aria-hidden="true" />
+          <span className="petal petal-b" aria-hidden="true" />
+          <span className="petal petal-c" aria-hidden="true" />
           <div className="hero-copy">
             <p className="eyebrow">16 января 2027 · Минск · офлайн</p>
             <h1>
@@ -37,10 +47,10 @@ export default function Home() {
             </p>
             <div className="hero-actions">
               <a className="gold-btn" href="#register">
-                Получить разбор
+                Купить билет — 55 BYN
               </a>
-              <a className="ghost-btn" href="#ticket">
-                Билет зрителя — 55 BYN
+              <a className="ghost-btn" href="#experts">
+                Смотреть экспертов
               </a>
             </div>
             <p className="hero-gift">
@@ -52,6 +62,13 @@ export default function Home() {
         </section>
 
         <section className="story-card" id="about">
+          <div className="story-object" aria-hidden="true">
+            <div className="object-ticket">
+              <span>Билет</span>
+              <strong>55</strong>
+              <small>BYN</small>
+            </div>
+          </div>
           <div>
             <p className="eyebrow dark">С чего всё началось</p>
             <h2>Что, если пять экспертов посмотрят на ваш бизнес одновременно?</h2>
@@ -76,11 +93,14 @@ export default function Home() {
             стоят <em>денег.</em>
           </h2>
           <div className="view-list">
-            {views.map((view) => (
-              <div className="view-row" key={view.title}>
-                <span>{view.title}</span>
-                <p>{view.question}</p>
-              </div>
+            {views.map((view, index) => (
+              <article className="view-card" key={view.title}>
+                <span className={`view-mark view-mark-${viewMarks[index]}`} aria-hidden="true" />
+                <div>
+                  <span>{view.title}</span>
+                  <p>{view.question}</p>
+                </div>
+              </article>
             ))}
           </div>
         </section>
@@ -110,7 +130,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="section" id="experts">
+        <section className="section experts-section" id="experts">
           <p className="eyebrow">Эксперты проекта</p>
           <h2>
             Пять направлений.
@@ -120,7 +140,11 @@ export default function Home() {
 
           <div className="expert-stack">
             {experts.map((expert, index) => (
-              <article className={index % 2 === 1 ? "expert expert-flip" : "expert"} key={expert.id}>
+              <article
+                className={index % 2 === 1 ? "expert expert-flip" : "expert"}
+                key={expert.id}
+                style={{ ["--i" as string]: index }}
+              >
                 <div className="expert-copy">
                   <p className="eyebrow">{expert.role}</p>
                   <h3>{expert.name}</h3>
@@ -138,7 +162,7 @@ export default function Home() {
                   </blockquote>
                 </div>
                 <div className="expert-photo">
-                  <Image src={expert.photo} alt={expert.name} width={432} height={575} sizes="(max-width: 900px) 80vw, 360px" />
+                  <Image src={expert.photo} alt={expert.name} width={432} height={575} sizes="(max-width: 900px) 70vw, 340px" />
                 </div>
               </article>
             ))}
@@ -156,12 +180,11 @@ export default function Home() {
             <em>офлайн.</em>
           </h2>
           <p className="lead">
-            Даже если разбор достанется не вам, приходите зрителем: смотрите разборы
-            реальных бизнесов, находите решения для своего проекта и знакомьтесь
-            с другими предпринимателями.
+            Приходите зрителем: смотрите разборы реальных бизнесов, находите решения
+            для своего проекта и знакомьтесь с другими предпринимателями.
           </p>
           <div className="ticket">
-            <div>
+            <div className="ticket-stub">
               <p className="eyebrow">Билет зрителя</p>
               <p className="price">
                 55 <span>BYN</span>
@@ -172,6 +195,9 @@ export default function Home() {
               <li>5 экспертов</li>
               <li>Деловые знакомства</li>
             </ul>
+            <a className="gold-btn" href="#register">
+              Купить билет
+            </a>
           </div>
         </section>
 
@@ -191,24 +217,23 @@ export default function Home() {
             <li>
               <span>02</span>
               <p>
-                Оставьте заявку в форме регистрации. Для розыгрыша также можно написать
-                в комментариях слово <strong>РАЗБОР</strong>
+                Напишите в комментариях слово <strong>РАЗБОР</strong>
               </p>
             </li>
           </ol>
           <p className="lead">
             10 января случайным образом определим трёх победителей. Разборы состоятся
-            16 января в Минске.
+            16 января в Минске. Билет зрителя можно купить на сайте.
           </p>
         </section>
 
         <section className="register" id="register">
           <div className="register-copy">
-            <p className="eyebrow dark">Регистрация</p>
-            <h2>Оставьте заявку на разбор или билет зрителя</h2>
+            <p className="eyebrow dark">Билет зрителя</p>
+            <h2>Купить билет на встречу</h2>
             <p>
-              Заполните форму. Мы сохраним регистрацию и свяжемся с победителями
-              розыгрыша и участниками офлайн-встречи.
+              Стоимость билета — 55 BYN. Оставьте контакты, и организатор подтвердит
+              покупку и место на встрече 16 января в Минске.
             </p>
           </div>
           <RegistrationForm />

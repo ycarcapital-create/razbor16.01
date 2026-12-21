@@ -29,7 +29,6 @@ export function parseRegistration(body: unknown):
   const email = text(raw.email).toLowerCase();
   const instagram = text(raw.instagram).replace(/^@/, "");
   const business = text(raw.business);
-  const intent = text(raw.intent);
   const comment = text(raw.comment);
   const website = text(raw.website);
   const consent = raw.consent === true;
@@ -40,7 +39,6 @@ export function parseRegistration(body: unknown):
   if (!emailPattern.test(email) || email.length > 120) return { ok: false, error: "Укажите корректную почту." };
   if (instagram.length > 60) return { ok: false, error: "Проверьте Instagram." };
   if (business.length < 2 || business.length > 140) return { ok: false, error: "Укажите бизнес или нишу." };
-  if (!intents.includes(intent as Intent)) return { ok: false, error: "Выберите формат участия." };
   if (comment.length > 500) return { ok: false, error: "Комментарий слишком длинный." };
   if (!consent) return { ok: false, error: "Нужно согласие на обработку данных." };
 
@@ -52,7 +50,7 @@ export function parseRegistration(body: unknown):
       email,
       instagram,
       business,
-      intent: intent as Intent,
+      intent: "spectator",
       comment,
       consent,
       website,
@@ -65,8 +63,8 @@ function text(value: unknown): string {
 }
 
 export function intentLabel(intent: string): string {
-  if (intent === "gift") return "Разбор в подарок";
   if (intent === "spectator") return "Билет зрителя";
+  if (intent === "gift") return "Разбор в подарок";
   if (intent === "both") return "Разбор и билет";
-  return intent;
+  return "Билет зрителя";
 }
